@@ -93,7 +93,7 @@ const preparationPlanSchema = new mongoose.Schema({
 })
 
 const interviewReportSchema = new mongoose.Schema({
-    jobDesciption:{
+    jobDescription:{
         type:String,
         required:[true,"job description is required"]
     },
@@ -111,11 +111,15 @@ const interviewReportSchema = new mongoose.Schema({
     technicalQuestions:[technicalQuestionSchema],
     behavioralQuestions:[behavioralQuestionSchema],
     skillGaps:[skillGapSchema],
-    preparationPlan:[preparationPlanSchema]
+    preparationPlan:[preparationPlanSchema],
+    user:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }
 },{
     timestamps:true
 })
 
 const interviewReportModel = mongoose.model("InterviewReport",interviewReportSchema)
 
-model.exports = interviewReportModel
+module.exports = interviewReportModel
