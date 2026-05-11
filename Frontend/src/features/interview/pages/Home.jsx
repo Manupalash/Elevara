@@ -1,6 +1,27 @@
-import React from 'react'
+import React,{useState,useRef} from 'react'
 import "../style/home.scss"
+import { useInterview } from '../hooks/useInterview'
+import { useNavigate } from 'react-router'
 const Home = () => {
+    const {loading, generateReport, reports} = useInterview()
+    const [jobDescription, setJobDescription] = useState('')
+    const [selfDescription, setSelfDescription] = useState('')
+    const resumeInputRef = useRef()
+    const navigate = useNavigate()
+
+
+    const handleGenerateReport = async () => {
+        const resumeFile = resumeInputRef.current.files[0]
+        const data = await generateReport({jobDescription, selfDescription, resumeFile})
+        if (data?._id) {
+            navigate(`/interview/${data._id}`)
+        }
+    }
+    if(loading){
+        return (
+            <main className='loading-screen'><h1>Loading your interview plan...</h1></main>
+        )
+    }
   return (
    <div className='home-page'>
 
