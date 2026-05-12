@@ -34,9 +34,17 @@ async function generateInterviewReport({resume,selfDescription,jobDescription}) 
     const prompt = `Generate an interview report for a candidate with the following details:
                         Resume: ${resume}
                         Self Description: ${selfDescription}
-                        Job Description: ${jobDescription}`
+                        Job Description: ${jobDescription}
+                        
+                    IMPORTANT INSTRUCTIONS:
+                    1. You MUST generate a relevant 'title' for this report. If no specific job title is provided, infer an appropriate role title.
+                    2. You MUST provide a 'matchScore' (0-100) indicating how well the candidate matches the job.
+                    3. You MUST generate exactly 5 'technicalQuestions' with their intention and model answers.
+                    4. You MUST generate exactly 5 'behavioralQuestions' with their intention and model answers.
+                    5. You MUST identify at least 3 'skillGaps' based on the job description vs candidate profile.
+                    6. You MUST provide a step-by-step 'preparationPlan' containing at least 5 days of tasks.`
     const response = await ai.models.generateContent({
-        model:"gemini-3-flash-preview",
+        model:"gemini-2.5-flash",
         contents:prompt,
         config:{
             responseMimeType:'application/json',

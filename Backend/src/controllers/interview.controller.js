@@ -12,12 +12,12 @@ async function generateInterviewReportController(req,res){
 
     const interviewReportByAI = await generateInterviewReport({resume:resumeContent.text,selfDescription,jobDescription})
 
-    // Ensure the AI generated a title, as it's a required field in the model
-    if (!interviewReportByAI || !interviewReportByAI.title) {
-        return res.status(500).json({
-            message: "AI failed to generate a job title for the interview report."
-        });
-    }
+    // // Ensure the AI generated a title, as it's a required field in the model
+    // if (!interviewReportByAI || !interviewReportByAI.title) {
+    //     return res.status(500).json({
+    //         message: "AI failed to generate a job title for the interview report."
+    //     });
+    // }
 
     const interviewReport = await interviewReportModel.create({
         user:req.user.id,

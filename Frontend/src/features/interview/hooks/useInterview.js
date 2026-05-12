@@ -1,9 +1,12 @@
 import { interviewContext } from "../interview.context"
 import {generateInterviewReport,getInterviewReportById,getAllInterviewReports} from "../services/interview.api"
-import { useContext } from "react"
+import { useContext,useEffect } from "react"
+import { useParams } from "react-router"
+
 export const useInterview =()=>{
 
     const context = useContext(interviewContext)
+    const {interviewId} = useParams()
 
     if(!context){
         throw new Error("useInterview must be used within a InterviewProvider")
@@ -56,6 +59,15 @@ export const useInterview =()=>{
         }
         return allReports
     }
+
+    useEffect(()=>{
+        if(interviewId){
+            getReportById(interviewId)
+        }else{
+            getAllReports()
+        }
+    },[interviewId])
+
     return {
         loading,
         report,

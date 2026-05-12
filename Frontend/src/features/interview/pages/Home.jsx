@@ -11,12 +11,19 @@ const Home = () => {
 
 
     const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[0]
+        const resumeFile = resumeInputRef.current?.files[0]
+
+        if (!resumeFile && !selfDescription.trim()) {
+            alert("Please provide either a Resume or a Quick Self-Description to generate your plan.");
+            return;
+        }
+
         const data = await generateReport({jobDescription, selfDescription, resumeFile})
         if (data?._id) {
             navigate(`/interview/${data._id}`)
         }
     }
+    
     if(loading){
         return (
             <main className='loading-screen'><h1>Loading your interview plan...</h1></main>
