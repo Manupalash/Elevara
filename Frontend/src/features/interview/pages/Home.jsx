@@ -2,8 +2,12 @@ import React,{useState,useRef} from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../../auth/hooks/useAuth'
+import { LogOut } from 'lucide-react'
+
 const Home = () => {
     const {loading, generateReport, reports} = useInterview()
+    const { handleLogout } = useAuth()
     const [jobDescription, setJobDescription] = useState('')
     const [selfDescription, setSelfDescription] = useState('')
     const resumeInputRef = useRef()
@@ -32,11 +36,25 @@ const Home = () => {
   return (
    <div className='home-page'>
 
-            {/* Page Header */}
-            <header className='page-header'>
-                <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
-                <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
-            </header>
+            {/* Page Header Area */}
+            <div style={{ display: 'flex', width: '100%', maxWidth: '900px', alignItems: 'flex-start' }}>
+                {/* Spacer to perfectly center the header text */}
+                <div style={{ flex: 1 }}></div>
+
+                <header className='page-header' style={{ flex: 2 }}>
+                    <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
+                    <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
+                </header>
+
+                <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem' }}>
+                    <button 
+                        onClick={async () => { await handleLogout(); navigate('/'); }} 
+                        style={{ background: 'transparent', border: 'none', color: 'whitesmoke', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}
+                        title="Log Out">
+                        <LogOut size={15} /> Log Out
+                    </button>
+                </div>
+            </div>
 
             {/* Main Card */}
             <div className='interview-card'>
