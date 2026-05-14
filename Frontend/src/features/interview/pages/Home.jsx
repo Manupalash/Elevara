@@ -4,6 +4,7 @@ import { useInterview } from '../hooks/useInterview'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { LogOut, Settings as SettingsIcon } from 'lucide-react'
+import Loader from '../../../components/Loader/Loader'
 
 const Home = () => {
     const {loading, generateReport, reports} = useInterview()
@@ -29,9 +30,7 @@ const Home = () => {
     }
     
     if(loading){
-        return (
-            <main className='loading-screen'><h1>Loading your interview plan...</h1></main>
-        )
+        return <Loader message="Analyzing your profile & building interview strategy..." />
     }
   return (
    <div className='home-page'>

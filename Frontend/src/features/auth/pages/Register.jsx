@@ -2,6 +2,8 @@ import React from 'react'
 import { useState } from 'react'
 import { useNavigate,Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
+import Loader from '../../../components/Loader/Loader'
+
 const Register = () => {
     const navigate = useNavigate()
     const [username, setUsername] = useState("")
@@ -14,7 +16,7 @@ const Register = () => {
         navigate("/onboarding")
     }
     if(loading){
-        return(<main><h1>Loading......</h1></main>)
+        return <Loader message="Creating your account..." />
     }
   return (
     <main>

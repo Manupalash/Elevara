@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/hooks/useAuth';
 import { FileText, Target, Brain, Award, ArrowRight, Zap, Briefcase } from 'lucide-react';
 import '../style/landing.scss';
+import Loader from '../../../components/Loader/Loader';
 
 const LandingPage = () => {
     const { user, loading, handleLogout } = useAuth();
@@ -17,7 +18,7 @@ const LandingPage = () => {
     };
 
     if (loading) {
-        return <main><h1>Loading...</h1></main>;
+        return <Loader fullScreen={true} message="Loading Elevara..." />;
     }
 
     return (

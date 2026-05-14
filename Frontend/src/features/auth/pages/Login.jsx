@@ -2,6 +2,7 @@ import React,{useState} from 'react'
 import { useNavigate,Link } from 'react-router'
 import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
+import Loader from '../../../components/Loader/Loader'
 
 const Login = () => {
     const {loading,handleLogin} = useAuth()
@@ -15,7 +16,7 @@ const Login = () => {
         navigate("/dashboard")
     }
     if(loading){
-        return(<main><h1>Loading......</h1></main>)
+        return <Loader message="Authenticating..." />
     }
   return (
     <main>

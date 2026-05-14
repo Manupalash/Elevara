@@ -1,0 +1,96 @@
+$bg-color: rgb(19, 18, 18);
+$accent-color: rgb(255, 173, 153);
+$primary-button-color: rgb(252, 50, 0);
+
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    
+    &.fullscreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba($bg-color, 0.9);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+    }
+
+    .loader {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .loader-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: $accent-color;
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+
+            &:nth-child(1) {
+                width: 100%;
+                height: 100%;
+                animation-duration: 2s;
+                border-top-color: $primary-button-color;
+            }
+
+            &:nth-child(2) {
+                width: 75%;
+                height: 75%;
+                animation-duration: 1.5s;
+                animation-direction: reverse;
+                border-top-color: $accent-color;
+            }
+
+            &:nth-child(3) {
+                width: 50%;
+                height: 50%;
+                animation-duration: 1s;
+                border-top-color: rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .loader-core {
+            width: 16px;
+            height: 16px;
+            background-color: $accent-color;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite alternate;
+            box-shadow: 0 0 15px $primary-button-color;
+        }
+    }
+
+    .loader-message {
+        color: whitesmoke;
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        animation: pulse-opacity 1.5s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 25px $primary-button-color; }
+}
+
+@keyframes pulse-opacity {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
