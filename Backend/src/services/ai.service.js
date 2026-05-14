@@ -176,13 +176,15 @@ async function generatePdfFromHtml(htmlContent) {
  * Generates a structured interview report based on resume, self-description,
  * and the target job description.
  *
- * @param {{ resume: string, selfDescription: string, jobDescription: string }} params
+ * @param {{ resume: string, selfDescription: string, jobDescription: string, apiKey?: string }} params
  * @returns {Promise<object>}
  */
-async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
+async function generateInterviewReport({ resume, selfDescription, jobDescription, apiKey }) {
     if (!resume || !selfDescription || !jobDescription) {
         throw new Error("resume, selfDescription, and jobDescription are all required.");
     }
+
+    const client = apiKey ? new GoogleGenAI({ apiKey }) : ai;
 
     const prompt = `You are an expert technical recruiter and interview coach.
 
@@ -208,8 +210,8 @@ You MUST populate ALL fields fully:
 Do not leave any array empty.`;
 
     try {
-        const response = await ai.models.generateContent({
-            model: "gemini-2.5-flash",
+        const response = await client.models.generateContent({
+            model: "gemini-2.0-flash",
             contents: prompt,
             config: {
                 responseMimeType: "application/json",
@@ -236,13 +238,15 @@ Do not leave any array empty.`;
  * Generates a tailored resume as a PDF buffer based on the candidate's details
  * and the target job description.
  *
- * @param {{ resume: string, selfDescription: string, jobDescription: string }} params
+ * @param {{ resume: string, selfDescription: string, jobDescription: string, apiKey?: string }} params
  * @returns {Promise<Buffer>} PDF buffer
  */
-async function generateResumePdf({ resume, selfDescription, jobDescription }) {
+async function generateResumePdf({ resume, selfDescription, jobDescription, apiKey }) {
     if (!resume || !selfDescription || !jobDescription) {
         throw new Error("resume, selfDescription, and jobDescription are all required.");
     }
+
+    const client = apiKey ? new GoogleGenAI({ apiKey }) : ai;
 
     const prompt = `Generate a tailored, ATS-friendly resume in HTML format for a candidate with the following details:
 

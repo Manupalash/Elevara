@@ -1,6 +1,8 @@
 const pdfParse = require("pdf-parse")
 const {generateInterviewReport,generateResumePdf} = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
+const userModel = require("../models/user.model")
+const { decrypt } = require("../utils/crypto.utils")
 
 /**
  * @description generate interview report from self description,resume and job description.
@@ -10,14 +12,15 @@ async function generateInterviewReportController(req,res){
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const {selfDescription,jobDescription}= req.body
 
-    const interviewReportByAI = await generateInterviewReport({resume:resumeContent.text,selfDescription,jobDescription})
+    const user = await userModel.findById(req.user.id)
+    const apiKey = user.geminiApiKey ? decrypt(user.geminiApiKey) : null
 
-    // // Ensure the AI generated a title, as it's a required field in the model
-    // if (!interviewReportByAI || !interviewReportByAI.title) {
-    //     return res.status(500).json({
-    //         message: "AI failed to generate a job title for the interview report."
-    //     });
-    // }
+    const interviewReportByAI = await generateInterviewReport({
+        resume:resumeContent.text,
+        selfDescription,
+        jobDescription,
+        apiKey
+    })
 
     const interviewReport = await interviewReportModel.create({
         user:req.user.id,
@@ -77,9 +80,17 @@ async function generateResumePdfController(req,res){
         })
     }
 
+    const user = await userModel.findById(req.user.id)
+    const apiKey = user.geminiApiKey ? decrypt(user.geminiApiKey) : null
+
     const { resume, jobDescription, selfDescription } = interviewReport
 
-    const pdfBuffer = await generateResumePdf({ resume, jobDescription, selfDescription })
+    const pdfBuffer = await generateResumePdf({ 
+        resume, 
+        jobDescription, 
+        selfDescription,
+        apiKey
+    })
 
     res.set({
         "Content-Type": "application/pdf",

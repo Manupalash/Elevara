@@ -5,6 +5,8 @@ import Protected from "./features/auth/component/Protected";
 import Home from "./features/interview/pages/Home";
 import Interview from "./features/interview/pages/Interview";
 import LandingPage from "./features/landing/pages/LandingPage";
+import Settings from "./features/profile/pages/Settings";
+import Onboarding from "./features/profile/pages/Onboarding";
 
 export const router = createBrowserRouter([
     {
@@ -14,6 +16,14 @@ export const router = createBrowserRouter([
     {
         path: "/dashboard",
         element: <Protected><Home /></Protected>
+    },
+    {
+        path: "/settings",
+        element: <Protected><Settings /></Protected>
+    },
+    {
+        path: "/onboarding",
+        element: <Protected><Onboarding /></Protected>
     },
     {
         path: "/login",

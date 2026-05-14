@@ -1,0 +1,288 @@
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$bg-input: #1e2535;
+$border-color: #2a3348;
+$text-primary: #e6edf3;
+$text-muted: #7d8590;
+$accent: #ff2d78;
+$success: #2ea043;
+$error: #f85149;
+
+.profile-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page;
+    color: $text-primary;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+
+    .profile-header {
+        width: 100%;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: $text-muted;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: fit-content;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $text-primary;
+            }
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+    }
+
+    .profile-content {
+        width: 100%;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .settings-card {
+        background-color: $bg-card;
+        border: 1px solid $border-color;
+        border-radius: 1rem;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+
+            .header-icon {
+                color: $accent;
+                size: 32px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+                margin-bottom: 0.25rem;
+            }
+
+            p {
+                color: $text-muted;
+                font-size: 0.9rem;
+            }
+        }
+
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+
+            .input-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+
+                label {
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                }
+
+                input {
+                    background-color: $bg-input;
+                    border: 1px solid $border-color;
+                    border-radius: 0.5rem;
+                    padding: 0.85rem 1rem;
+                    color: $text-primary;
+                    font-size: 0.95rem;
+                    outline: none;
+                    transition: border-color 0.2s;
+
+                    &:focus {
+                        border-color: $accent;
+                    }
+                }
+
+                .input-hint {
+                    font-size: 0.8rem;
+                    color: $text-muted;
+                }
+            }
+
+            .save-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0.85rem;
+                font-weight: 600;
+            }
+        }
+
+        .message-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+
+            &.success {
+                background-color: rgba($success, 0.1);
+                border: 1px solid rgba($success, 0.2);
+                color: lighten($success, 10%);
+            }
+
+            &.error {
+                background-color: rgba($error, 0.1);
+                border: 1px solid rgba($error, 0.2);
+                color: lighten($error, 10%);
+            }
+
+            p {
+                margin: 0;
+            }
+        }
+    }
+
+    .info-card {
+        background-color: rgba($accent, 0.05);
+        border: 1px solid rgba($accent, 0.1);
+        border-radius: 1rem;
+        padding: 1.5rem 2rem;
+
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: $accent;
+        }
+
+        ol {
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            li {
+                font-size: 0.9rem;
+                line-height: 1.5;
+
+                a {
+                    color: $text-primary;
+                    text-decoration: underline;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.25rem;
+                }
+            }
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: $text-muted;
+            line-height: 1.5;
+            border-top: 1px solid rgba($accent, 0.1);
+            padding-top: 1rem;
+
+            strong {
+                color: $text-primary;
+            }
+        }
+    }
+}
+
+// Onboarding specific
+.onboarding-view {
+    justify-content: center;
+    padding: 2rem 1rem;
+
+    .onboarding-container {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .onboarding-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+
+        .icon-badge {
+            background-color: rgba($accent, 0.1);
+            color: $accent;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        p {
+            color: $text-muted;
+            font-size: 1.1rem;
+        }
+    }
+
+    .onboarding-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+
+        .skip-btn {
+            background: transparent;
+            border: none;
+            color: $text-muted;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $text-primary;
+            }
+        }
+    }
+
+    .disclaimer {
+        margin-top: 1rem;
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid $border-color;
+        
+        p {
+            font-size: 0.85rem;
+            color: $text-muted;
+            line-height: 1.6;
+
+            strong {
+                color: $text-primary;
+            }
+        }
+    }
+}

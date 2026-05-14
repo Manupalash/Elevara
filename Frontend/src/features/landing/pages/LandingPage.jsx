@@ -26,7 +26,10 @@ const LandingPage = () => {
             <header className="navbar">
                 <div className="logo">
                     <span className="logo-icon"><Briefcase size={28} /></span>
-                    <span className="logo-text">Elevara<span className="highlight">.</span></span>
+                    <div className="logo-content">
+                        <span className="logo-text">Elevara<span className="highlight">.</span></span>
+                        <span className="tagline">Elevate Your Interviews</span>
+                    </div>
                 </div>
                 <nav className="nav-links">
                     {user ? (

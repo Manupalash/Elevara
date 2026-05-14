@@ -3,7 +3,7 @@ import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../../auth/hooks/useAuth'
-import { LogOut } from 'lucide-react'
+import { LogOut, Settings as SettingsIcon } from 'lucide-react'
 
 const Home = () => {
     const {loading, generateReport, reports} = useInterview()
@@ -46,7 +46,13 @@ const Home = () => {
                     <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
                 </header>
 
-                <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem' }}>
+                <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem', gap: '1rem' }}>
+                    <button 
+                        onClick={() => navigate('/settings')} 
+                        style={{ background: 'transparent', border: 'none', color: 'whitesmoke', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}
+                        title="Settings">
+                        <SettingsIcon size={15} /> Settings
+                    </button>
                     <button 
                         onClick={async () => { await handleLogout(); navigate('/'); }} 
                         style={{ background: 'transparent', border: 'none', color: 'whitesmoke', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}
