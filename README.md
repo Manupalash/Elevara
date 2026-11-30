@@ -1,4 +1,4 @@
-# Elevara 🚀
+# Elevara
 ### *Elevate Your Interviews*
 
 Elevara is an AI-powered interview preparation platform designed to help candidates bridge the gap between their current profile and their dream job. By leveraging the Gemini API, Elevara analyzes job descriptions and resumes to generate tailored interview plans, predict technical/behavioral questions, and optimize resumes for ATS compatibility.
